@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 26th Birthday! ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:#ffe9f1;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+padding:40px;
+max-width:900px;
+}
+
+h1{
+font-size:55px;
+color:#ff4f8b;
+}
+
+p{
+font-size:24px;
+}
+
+button{
+padding:18px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:#ff4f8b;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff70a6;
+}
+
+button:disabled{
+cursor:default;
+opacity:.8;
+}
+
+#letter{
+margin-top:40px;
+font-size:22px;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+line-height:1.8;
+}
+
+img{
+border-radius:15px;
+margin:10px;
+max-width:250px;
+width:100%;
+height:auto;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:30px;
+pointer-events:none;
+animation:floatUp linear forwards;
+z-index:9999;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday! 🎂</h1>
+
+<p>I made something just for you. ❤️</p>
+
+<button id="openBtn" onclick="showLetter()">
+Open My Letter 💌
+</button>
+
+<div id="letter"></div>
+
+<audio id="bgMusic" loop>
+<source src="background.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+let heartsStarted = false;
+
+function showLetter(){
+
+document.getElementById("openBtn").disabled = true;
+document.getElementById("openBtn").innerHTML = "❤️ I Love You ❤️";
+
+document.getElementById("bgMusic").play();
+
+if(!heartsStarted){
+setInterval(createHeart,300);
+heartsStarted = true;
+}
+
+document.getElementById("letter").innerHTML = `
+
+<h2>Happy 26th Birthday, Bebi! 🎉💖</h2>
+
+<p>
+First time kong gawin to. Hindi ako programmer pero inaral ko ito for you, hihi.
+Mukhang friendster no? Cheesy ba ito masyado? Hahaha!
+So ayun, habadu po, bebi!
+Thank you kasi everyday you make my life brighter and easier.
+I'm so grateful for you, and sobra akong thankful din sa family and friends mo who love and support you all the way.
+</p>
+
+<p>
+Always remember,
+<strong>ako, sila, at lahat ng mahal mo, we love you so much.</strong>
+Kahit malayo tayo ngayon sa isa't isa,
+my heart is always with you.
+Balang araw, bebi.
+Balang araw.
+</p>
+
+<p>
+I wish I could celebrate this special day by your side,
+but for now,
+I hope this little surprise reminds you how deeply you're loved.
+Enjoy your special day, bebi ko!
+I love you today, tomorrow, and every day after. 🥰🎂✨
+</p>
+
+<hr style="margin:40px 0;">
+
+<h3>📸 Such a silly cutiepie ❤️</h3>
+
+<img src="photo1.PNG">
+
+<img src="photo2.PNG">
+
+<img src="photo3.PNG">
+
+<img src="photo4.PNG">
+
+`;
+
+}
+
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.className = "heart";
+
+heart.innerHTML = "💖";
+
+heart.style.left = Math.random()*100 + "vw";
+
+heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+heart.style.fontSize = (20 + Math.random()*25) + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},6000);
+
+}
+
+</script>
+
+</body>
+
+</html>
